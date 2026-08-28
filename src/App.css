@@ -1,0 +1,480 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background: #f3f4f6;
+
+  color: #111827;
+}
+
+
+button,
+select {
+  font-family: inherit;
+}
+
+
+/* ==========================================
+   APP
+========================================== */
+
+.app {
+  min-height: 100vh;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.app-header {
+  background: #111827;
+
+  color: white;
+
+  padding: 18px 16px;
+
+  text-align: center;
+}
+
+
+.app-header h1 {
+  margin: 0 0 7px;
+
+  font-size: 22px;
+
+  font-weight: 700;
+}
+
+
+.mqtt-status {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 12px;
+}
+
+
+.mqtt-status.connected {
+  color: #86efac;
+}
+
+
+.mqtt-status.disconnected {
+  color: #fca5a5;
+}
+
+
+.status-dot {
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+  width: 100%;
+
+  max-width: 700px;
+
+  margin: 0 auto;
+
+  padding: 14px;
+}
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+  background: white;
+
+  border-radius: 14px;
+
+  padding: 18px;
+
+  margin-bottom: 16px;
+
+  box-shadow:
+    0 2px 10px
+    rgba(0, 0, 0, 0.07);
+}
+
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+
+.card h2 {
+  margin: 0 0 18px;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+
+.card h3 {
+  margin: 24px 0 12px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  color: #374151;
+}
+
+
+/* ==========================================
+   DEVICE INFO
+========================================== */
+
+.device-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+
+.info-row {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.info-row span {
+  color: #6b7280;
+
+  font-size: 12px;
+
+  font-weight: 500;
+}
+
+
+.info-row strong {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  word-break: break-word;
+}
+
+
+.status-connected {
+  color: #16a34a;
+}
+
+
+/* ==========================================
+   RELAY GRID
+========================================== */
+
+.relay-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 8px;
+}
+
+
+.relay-status {
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  padding: 13px 4px;
+
+  text-align: center;
+
+  background: #f9fafb;
+}
+
+
+.relay-status span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #4b5563;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+}
+
+
+.relay-status strong {
+  font-size: 13px;
+}
+
+
+.relay-on {
+  color: #16a34a;
+}
+
+
+.relay-off {
+  color: #dc2626;
+}
+
+
+.relay-unavailable {
+  color: #9ca3af;
+}
+
+
+/* ==========================================
+   MAC ADDRESS
+========================================== */
+
+.mac-display {
+  margin-bottom: 20px;
+}
+
+
+.mac-display label,
+.relay-selector label,
+.current-status label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+
+  font-weight: 500;
+}
+
+
+.mac-value {
+  width: 100%;
+
+  padding: 13px;
+
+  border-radius: 8px;
+
+  background: #f3f4f6;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  word-break: break-all;
+}
+
+
+/* ==========================================
+   RELAY SELECTOR
+========================================== */
+
+.relay-selector {
+  margin-bottom: 20px;
+}
+
+
+.relay-selector select {
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 8px;
+
+  background: white;
+
+  color: #111827;
+
+  font-size: 16px;
+
+  outline: none;
+}
+
+
+.relay-selector select:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(37, 99, 235, 0.12);
+}
+
+
+/* ==========================================
+   CURRENT STATUS
+========================================== */
+
+.current-status {
+  margin-bottom: 20px;
+}
+
+
+.status-box {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 14px;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 8px;
+
+  background: #f9fafb;
+
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   CONTROL BUTTONS
+========================================== */
+
+.control-buttons {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 10px;
+}
+
+
+.control-buttons button {
+  border: none;
+
+  border-radius: 9px;
+
+  padding: 15px;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.1s,
+    opacity 0.2s;
+}
+
+
+.control-buttons button:active {
+  transform: scale(0.97);
+}
+
+
+.control-buttons button:hover {
+  opacity: 0.9;
+}
+
+
+.btn-on {
+  background: #16a34a;
+}
+
+
+.btn-off {
+  background: #dc2626;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+  .container {
+    padding: 10px;
+  }
+
+
+  .card {
+    padding: 14px;
+  }
+
+
+  .relay-grid {
+    gap: 5px;
+  }
+
+
+  .relay-status {
+    padding: 11px 2px;
+  }
+
+
+  .relay-status span {
+    font-size: 10px;
+  }
+
+
+  .relay-status strong {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==========================================
+   TABLET / DESKTOP
+========================================== */
+
+@media (min-width: 768px) {
+
+  .container {
+    padding-top: 25px;
+  }
+
+
+  .card {
+    padding: 22px;
+  }
+
+}
